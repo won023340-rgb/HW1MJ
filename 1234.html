@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여주청년 이혜원</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #f5f5f7; }
+        .bento-card {
+            background: white;
+            border-radius: 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        /* 메인 대형 영상 섹션 - 기존 사이즈 유지 */
+        .fixed-mega-box {
+            max-width: 1152px;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+        }
+        /* 하단 카드 전용 정사각형 비율 고정 */
+        .grid-square-card {
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 flex flex-col items-center" onclick="unlockAudioContext()">
+
+    <div class="space-y-6 md:space-y-10 w-full max-w-[1152px] flex flex-col items-center">
+        
+        <div class="bento-card fixed-mega-box relative bg-black shadow-2xl border-none" onclick="handleSound(event)">
+            <video id="topVideo" src="main-bg1.mp4" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <div id="muteBtn" class="absolute top-6 right-6 z-30 bg-white/90 text-gray-900 px-5 py-2.5 rounded-full font-black shadow-2xl flex items-center gap-2 text-sm md:text-xl transition-all">
+                <span id="muteIcon">🔇</span> <span id="muteText">소리 켜기</span>
+            </div>
+            <div id="clickGuide" class="absolute inset-0 flex items-center justify-center bg-black/10 z-10 pointer-events-none text-center px-4">
+                <p class="text-white text-sm md:text-xl font-bold bg-black/40 px-6 py-3 rounded-2xl backdrop-blur-sm">클릭하면 소리가 나옵니다</p>
+            </div>
+        </div>
+
+    </script>
+</body>
+</html>
